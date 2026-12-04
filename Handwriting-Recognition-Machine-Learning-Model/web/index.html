@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwriting Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora"><span></span><span></span><span></span></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M6 24c4-1 6-6 8-11s4-8 6-7-1 6-3 10-2 7 0 7 4-3 5-5" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round"/><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+    </div>
+    <div>
+      <h1>Handwriting Studio</h1>
+      <p class="sub">CNN on MNIST / EMNIST &middot; CRNN + CTC with dictionary decoding</p>
+    </div>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting&hellip;</span></div>
+</header>
+
+<main class="grid">
+  <!-- ============ LEFT: drawing ============ -->
+  <section class="card draw-card">
+    <nav class="modes" id="modes" role="tablist">
+      <button class="mode active" data-mode="text" role="tab">
+        <span class="mi">Aa&nbsp;bc</span><span class="ml">Sentence</span><span class="mt">CRNN</span></button>
+      <button class="mode" data-mode="segment" role="tab">
+        <span class="mi">a|b|c</span><span class="ml">Characters</span><span class="mt">Segment + CNN</span></button>
+      <button class="mode" data-mode="char" role="tab">
+        <span class="mi">A</span><span class="ml">Letter</span><span class="mt">EMNIST</span></button>
+      <button class="mode" data-mode="digit" role="tab">
+        <span class="mi">7</span><span class="ml">Digit</span><span class="mt">MNIST</span></button>
+      <div class="mode-glider" id="glider"></div>
+    </nav>
+
+    <div class="paper-wrap" id="paperWrap">
+      <canvas id="bg"></canvas>
+      <canvas id="ink"></canvas>
+      <canvas id="overlay"></canvas>
+      <div class="hint" id="hint">
+        <div class="hint-icon">&#9998;</div>
+        <div id="hintText">Write a word or sentence here</div>
+        <small>or drop / paste a photo of handwriting</small>
+      </div>
+      <div class="challenge-banner hidden" id="challengeBanner">
+        <span>Write:</span> <b id="challengeWord">hello</b>
+        <span class="score" id="challengeScore">0 / 0</span>
+      </div>
+      <div class="scan" id="scan"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-group">
+        <button class="tool active" id="penBtn" title="Pen (P)">&#9998;</button>
+        <button class="tool" id="eraserBtn" title="Eraser (E)">&#9003;</button>
+        <div class="inks" id="inks">
+          <button class="ink-dot active" data-color="#111827" style="--c:#111827" title="Black ink"></button>
+          <button class="ink-dot" data-color="#1e3a8a" style="--c:#1e3a8a" title="Blue ink"></button>
+          <button class="ink-dot" data-color="#7f1d1d" style="--c:#7f1d1d" title="Red ink"></button>
+          <button class="ink-dot" data-color="#14532d" style="--c:#14532d" title="Green ink"></button>
+        </div>
+        <label class="size" title="Pen size">
+          <input type="range" id="size" min="3" max="28" value="9">
+          <span id="sizeVal">9</span>
+        </label>
+      </div>
+      <div class="tool-group">
+        <button class="tool" id="undoBtn" title="Undo (Ctrl+Z)">&#8630;</button>
+        <button class="tool" id="redoBtn" title="Redo (Ctrl+Y)">&#8631;</button>
+        <button class="tool" id="uploadBtn" title="Open image">&#128247;</button>
+        <input type="file" id="file" accept="image/*" hidden>
+        <button class="tool danger" id="clearBtn" title="Clear (Esc)">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="switches">
+      <label class="switch"><input type="checkbox" id="live" checked><i></i>Live</label>
+      <label class="switch"><input type="checkbox" id="dict" checked><i></i>Dictionary</label>
+      <label class="switch"><input type="checkbox" id="boxes"><i></i>Show detection</label>
+      <label class="switch"><input type="checkbox" id="pressure" checked><i></i>Pressure</label>
+      <div class="spacer"></div>
+      <button class="ghost" id="challengeBtn">&#127919; Challenge</button>
+      <button class="primary" id="recognizeBtn">Recognize <kbd>Enter</kbd></button>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: results ============ -->
+  <section class="right">
+    <div class="card result-card">
+      <div class="card-head">
+        <h2>Result</h2>
+        <div class="actions">
+          <button class="icon-btn" id="copyBtn" title="Copy">&#10697;</button>
+          <button class="icon-btn" id="speakBtn" title="Read aloud">&#128266;</button>
+          <button class="icon-btn" id="saveBtn" title="Download .txt">&#11015;</button>
+        </div>
+      </div>
+      <div class="result" id="result">
+        <div class="placeholder">Your handwriting will appear here as text.</div>
+      </div>
+      <div class="meta-row">
+        <div class="ring" id="ring" style="--p:0"><span id="ringText">&ndash;</span></div>
+        <div class="meta">
+          <div><b id="metaConf">&ndash;</b> confidence</div>
+          <div><b id="metaMs">&ndash;</b> ms &middot; <span id="metaMode">sentence</span></div>
+          <div class="legend"><i class="hi"></i>sure <i class="mid"></i>unsure <i class="lo"></i>doubtful <span class="spark">&#10022;</span> corrected</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Under the hood</h2>
+        <div class="tabs" id="hoodTabs">
+          <button class="tab active" data-tab="vision">Vision</button>
+          <button class="tab" data-tab="chars">Characters</button>
+          <button class="tab" data-tab="models">Models</button>
+        </div>
+      </div>
+      <div class="hood" id="hood-vision">
+        <div class="analysis-box"><img id="analysis" alt=""><div class="empty-note" id="analysisEmpty">Binarised image with detected lines (blue) and characters (pink).</div></div>
+        <ol class="pipeline">
+          <li>Grayscale &amp; invert</li><li>Shadow removal (top-hat)</li><li>Otsu binarisation</li>
+          <li>Deskew</li><li>Line / char segmentation</li><li>Neural network</li>
+        </ol>
+      </div>
+      <div class="hood hidden" id="hood-chars"><div id="charBars" class="char-bars"><div class="empty-note">Per-character confidence of the CRNN appears here.</div></div></div>
+      <div class="hood hidden" id="hood-models"><div id="models" class="models"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>History</h2><button class="link" id="clearHistory">clear</button></div>
+      <div class="history" id="history"><div class="empty-note">Recognitions you make are kept here.</div></div>
+    </div>
+  </section>
+</main>
+
+<div class="popover hidden" id="popover"></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
