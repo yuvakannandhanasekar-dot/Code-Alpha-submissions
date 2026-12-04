@@ -1,4 +1,3 @@
 data/
 __pycache__/
 *.log
-models/crnn_v2.pt

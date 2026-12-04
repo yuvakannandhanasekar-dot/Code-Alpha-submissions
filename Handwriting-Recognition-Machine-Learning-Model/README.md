@@ -6,7 +6,7 @@ A ready-to-use handwriting recognition system that reads:
 |---|---|---|---|
 | Single **digits** | CNN | MNIST | **99.69%** test accuracy |
 | Single **characters** (0-9, A-Z, a-z) | CNN + test-time augmentation | EMNIST *balanced* (47 classes) | **89.49%** test accuracy (published best for this split is about 90-91%) |
-| **Words / sentences / paragraphs** | CRNN (CNN + BiLSTM + CTC) + dictionary decoding | Synthetic handwritten lines (EMNIST glyphs + handwriting fonts) | **1.3% CER, 94.5% word accuracy** on held-out handwriting (`evaluate.py`: unseen handwriting font as clean scans, phone photos and thick pen strokes, plus unseen EMNIST writers) |
+| **Words / sentences / paragraphs** | CRNN (CNN + BiLSTM + CTC) + dictionary decoding | Synthetic handwritten lines (EMNIST glyphs + handwriting fonts) | **0.9% CER, 96.4% word accuracy** on held-out handwriting (`evaluate.py`: unseen handwriting font as clean scans, phone photos and thick pen strokes, plus unseen EMNIST writers) |
 
 Trained models are included in `models/`, so you can run predictions right away.
 
@@ -119,10 +119,18 @@ Sentence text mixes real English words (sampled by frequency from the
 bundled 30k-word list), names, numbers and random letter strings, so the model
 learns English letter patterns but still reads characters one by one.
 
-The shipped model was trained in two stages: 4 epochs on EMNIST lines, then
-7 epochs on EMNIST and font lines. The training script now also adds English
-word statistics and thick marker strokes; to train further from the shipped model:
-`python train_crnn.py --resume models/crnn.pt --epochs 8 --samples 12000 --font-ratio 0.6 --lr 8e-4`.
+The shipped model was trained in three stages: 4 epochs on EMNIST lines, 7
+epochs on EMNIST and font lines, then 8 epochs with English word statistics and
+thick marker strokes added
+(`--resume models/crnn.pt --epochs 8 --samples 12000 --font-ratio 0.6 --lr 8e-4`).
+
+| Held-out benchmark (`python evaluate.py`) | CER | word accuracy |
+|---|---|---|
+| Unseen font, clean scan | 0.16% | 99.2% |
+| Unseen font, phone photo | 0.16% | 99.2% |
+| Unseen font, thick pen / mouse strokes | 0.16% | 99.2% |
+| Unseen EMNIST writers | 3.15% | 88.2% |
+| **All** | **0.91%** | **96.4%** |
 
 ### 4. Dictionary-aware decoding (`hwr/lexicon.py`)
 Greedy CTC takes the best character in each frame, so one bad frame gives
