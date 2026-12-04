@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prognos · Clinical Risk Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/web/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Prognos: disease risk prediction from lab results and prescriptions">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 22h8l3-9 5 18 5-24 4 15h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><span class="name">Prognos</span><span class="tag">clinical risk bench</span></div>
+  </div>
+  <nav class="tubes" id="tubes" role="tablist" aria-label="Disease models"></nav>
+  <div class="actions">
+    <button class="icon-btn" id="themeBtn" type="button" title="Theme: auto" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+    </button>
+    <button class="btn primary" id="importBtn" type="button" title="Lab report or prescription: PDF, photo or text">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Import report
+    </button>
+  </div>
+</header>
+
+<main class="bench">
+  <!-- ============ requisition (inputs) ============ -->
+  <section class="slip" aria-labelledby="slipTitle">
+    <div class="slip-head">
+      <div>
+        <p class="eyebrow" id="slipEyebrow">Requisition</p>
+        <h1 id="slipTitle">—</h1>
+        <p class="note" id="modelNote"></p>
+      </div>
+      <div class="slip-tools">
+        <label class="patient">
+          <span>Patient</span>
+          <input id="patientName" type="text" placeholder="Name or ID" autocomplete="off">
+        </label>
+        <div class="tool-row">
+          <div class="menu">
+            <button class="btn ghost" id="presetBtn" type="button" aria-haspopup="true">Load example ▾</button>
+            <div class="menu-pop" id="presetMenu" hidden></div>
+          </div>
+          <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+    </div>
+    <div class="fill">
+      <div class="fill-bar"><i id="fillBar"></i></div>
+      <span id="fillText">0 of 0 entered</span>
+      <span class="fill-hint">Blank = typical value · <kbd>Enter</kbd> next field · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</span>
+    </div>
+    <form id="form" class="groups" autocomplete="off" onsubmit="return false"></form>
+  </section>
+
+  <!-- ============ readout ============ -->
+  <aside class="readout" aria-live="polite">
+    <div class="card dial-card">
+      <div class="dial-wrap">
+        <svg id="dial" viewBox="0 0 240 132" role="img" aria-labelledby="dialLabel"></svg>
+      </div>
+      <div class="dial-num"><span id="prob">–</span><small>%</small></div>
+      <p class="band" id="band">Enter values to begin</p>
+      <p class="decision" id="decision"></p>
+      <div class="trail-row">
+        <button class="icon-btn sm" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <svg id="trail" viewBox="0 0 220 36" preserveAspectRatio="none" role="img" aria-label="Risk after each change; click a point to go back to it"></svg>
+        <button class="icon-btn sm" id="redoBtn" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 7 5 5-5 5m5-5H9a5 5 0 0 0 0 10h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="pin-row">
+        <button class="btn tiny" id="pinBtn" type="button" title="Freeze this result and compare as you change values">Pin baseline</button>
+        <span id="pinText" class="muted"></span>
+        <span class="spacer"></span>
+        <button class="icon-btn sm" id="saveBtn" type="button" title="Save to history" aria-label="Save to history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn sm" id="printBtn" type="button" title="Print summary" aria-label="Print summary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-8h16v8h-3M7 14h10v7H7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <span id="dialLabel" class="sr"></span>
+    </div>
+
+    <div class="card panels">
+      <div class="seg" role="tablist" aria-label="Result details">
+        <button role="tab" type="button" data-panel="why" aria-selected="true">Why</button>
+        <button role="tab" type="button" data-panel="whatif" aria-selected="false">What if</button>
+        <button role="tab" type="button" data-panel="context" aria-selected="false">Context <span class="badge" id="rxBadge" hidden></span></button>
+        <button role="tab" type="button" data-panel="model" aria-selected="false">Model</button>
+        <i class="seg-ink" aria-hidden="true"></i>
+      </div>
+
+      <section class="panel" data-panel="why" role="tabpanel">
+        <p class="panel-lede">Change in risk if each value were typical instead. Hover to find the field, click to jump to it.</p>
+        <div id="drivers" class="drivers"></div>
+        <button class="link" id="moreDrivers" type="button" hidden>Show all</button>
+        <details class="fine"><summary>How to read this</summary><p>These are patterns the model learned from its cohort, not causes.<span id="driverNote"></span></p></details>
+      </section>
+
+      <section class="panel" data-panel="whatif" role="tabpanel" hidden>
+        <div id="whatIf" class="whatif"></div>
+        <div class="sweep-head">
+          <span>Vary one value</span>
+          <select id="sweepSel" aria-label="Value to vary"></select>
+        </div>
+        <svg id="sweep" viewBox="0 0 320 150" role="img" aria-label="Risk as the chosen value changes"></svg>
+        <p class="muted small">Hover to read the risk at any value; click to set it.</p>
+      </section>
+
+      <section class="panel" data-panel="context" role="tabpanel" hidden>
+        <ul class="rx" id="rxList"></ul>
+        <p class="muted empty" id="rxEmpty">Import a lab report or prescription to see how medicines and diagnoses affect this result.</p>
+      </section>
+
+      <section class="panel" data-panel="model" role="tabpanel" hidden>
+        <dl id="modelStats" class="stats"></dl>
+        <h3 class="sub-h">History <span class="muted small">this browser only</span></h3>
+        <ol id="history" class="history"></ol>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  Statistical estimates from small public research datasets (UCI). Not a diagnosis and not a medical device.
+  Reports you import are read on this computer and never stored.
+</footer>
+
+<!-- ============ import drawer ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="drawer" id="drawer" aria-label="Import report" hidden>
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow">Import</p>
+      <h2>Lab report or prescription</h2>
+    </div>
+    <button class="btn ghost" id="closeDrawer" type="button" aria-label="Close">✕</button>
+  </div>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.txt,.csv">
+    <strong>Drop a PDF, photo or scan</strong>
+    <span>or click to choose. Photos are read with on-device OCR.</span>
+  </label>
+  <div class="or"><span>or paste text</span></div>
+  <textarea id="pasteText" rows="7" placeholder="e.g.  Age: 54  Sex: M   BP 150/92   Total cholesterol 262 mg/dL&#10;Rx: Tab Atorvastatin 20 mg HS, Tab Metoprolol 25 mg BD"></textarea>
+  <div class="row-btns">
+    <button class="btn" id="sampleBtn" type="button">Use sample report</button>
+    <button class="btn primary" id="parseBtn" type="button">Read text</button>
+  </div>
+  <div id="parseStatus" class="status" hidden></div>
+  <div id="review" hidden>
+    <h3>Values found <span class="muted small">check before applying</span></h3>
+    <table class="found"><thead><tr><th></th><th>Model</th><th>Field</th><th>Value</th><th>From line</th></tr></thead><tbody id="foundRows"></tbody></table>
+    <div id="medsFound"></div>
+    <details class="raw"><summary>Extracted text</summary><pre id="rawText"></pre></details>
+    <div class="row-btns sticky">
+      <button class="btn primary" id="applyBtn" type="button">Apply selected</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+[
+  {
+    "dataset": "heart",
+    "model": "logistic_regression",
+    "cv_roc_auc": 0.9095852617591748,
+    "test_accuracy": 0.8688524590163934,
+    "test_precision": 0.8125,
+    "test_recall": 0.9285714285714286,
+    "test_specificity": 0.8181818181818182,
+    "test_f1": 0.8666666666666667,
+    "test_roc_auc": 0.9610389610389611,
+    "fit_seconds": 10.8,
+    "best_params": {
+      "C": 0.1,
+      "l1_ratio": 0.0,
+      "solver": "saga"
+    },
+    "tuned_accuracy": 0.8852459016393442,
+    "tuned_precision": 0.8387096774193549,
+    "tuned_recall": 0.9285714285714286,
+    "tuned_specificity": 0.8484848484848485,
+    "tuned_f1": 0.8813559322033898,
+    "tuned_roc_auc": 0.9610389610389611,
+    "threshold": 0.5462099866432433
+  },
+  {
+    "dataset": "heart",
+    "model": "svm",
+    "cv_roc_auc": 0.9033692555431687,
+    "test_accuracy": 0.8524590163934426,
+    "test_precision": 0.7878787878787878,
+    "test_recall": 0.9285714285714286,
+    "test_specificity": 0.7878787878787878,
+    "test_f1": 0.8524590163934426,
+    "test_roc_auc": 0.9512987012987013,
+    "fit_seconds": 1.6,
+    "best_params": {
+      "C": 1,
+      "gamma": 0.01,
+      "kernel": "rbf"
+    }
+  },
+  {
+    "dataset": "heart",
+    "model": "random_forest",
+    "cv_roc_auc": 0.9026209700122745,
+    "test_accuracy": 0.8688524590163934,
+    "test_precision": 0.8125,
+    "test_recall": 0.9285714285714286,
+    "test_specificity": 0.8181818181818182,
+    "test_f1": 0.8666666666666667,
+    "test_roc_auc": 0.946969696969697,
+    "fit_seconds": 26.7,
+    "best_params": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 5,
+      "n_estimators": 500
+    }
+  },
+  {
+    "dataset": "heart",
+    "model": "xgboost",
+    "cv_roc_auc": 0.8859447315969055,
+    "test_accuracy": 0.9180327868852459,
+    "test_precision": 0.8709677419354839,
+    "test_recall": 0.9642857142857143,
+    "test_specificity": 0.8787878787878788,
+    "test_f1": 0.9152542372881356,
+    "test_roc_auc": 0.9632034632034632,
+    "fit_seconds": 8.4,
+    "best_params": {
+      "colsample_bytree": 0.7,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 200,
+      "subsample": 0.8
+    }
+  },
+  {
+    "dataset": "heart",
+    "model": "ensemble",
+    "cv_roc_auc": 0.9030328037961626,
+    "test_accuracy": 0.8688524590163934,
+    "test_precision": 0.8125,
+    "test_recall": 0.9285714285714286,
+    "test_specificity": 0.8181818181818182,
+    "test_f1": 0.8666666666666667,
+    "test_roc_auc": 0.9588744588744589,
+    "fit_seconds": 3.4,
+    "best_params": {
+      "members": [
+        "logistic_regression",
+        "svm",
+        "random_forest",
+        "xgboost"
+      ]
+    }
+  },
+  {
+    "dataset": "diabetes",
+    "model": "logistic_regression",
+    "cv_roc_auc": 0.8449944629014396,
+    "test_accuracy": 0.7077922077922078,
+    "test_precision": 0.5714285714285714,
+    "test_recall": 0.6666666666666666,
+    "test_specificity": 0.73,
+    "test_f1": 0.6153846153846154,
+    "test_roc_auc": 0.8103703703703704,
+    "fit_seconds": 0.2,
+    "best_params": {
+      "C": 0.1,
+      "l1_ratio": 0.0,
+      "solver": "saga"
+    }
+  },
+  {
+    "dataset": "diabetes",
+    "model": "svm",
+    "cv_roc_auc": 0.8492704872646734,
+    "test_accuracy": 0.7077922077922078,
+    "test_precision": 0.6,
+    "test_recall": 0.5,
+    "test_specificity": 0.82,
+    "test_f1": 0.5454545454545454,
+    "test_roc_auc": 0.8096296296296296,
+    "fit_seconds": 1.6,
+    "best_params": {
+      "C": 1,
+      "gamma": 0.01,
+      "kernel": "rbf"
+    }
+  },
+  {
+    "dataset": "diabetes",
+    "model": "random_forest",
+    "cv_roc_auc": 0.8421774640088593,
+    "test_accuracy": 0.7532467532467533,
+    "test_precision": 0.6176470588235294,
+    "test_recall": 0.7777777777777778,
+    "test_specificity": 0.74,
+    "test_f1": 0.6885245901639344,
+    "test_roc_auc": 0.8212962962962963,
+    "fit_seconds": 25.0,
+    "best_params": {
+      "max_depth": 5,
+      "max_features": 0.5,
+      "min_samples_leaf": 5,
+      "n_estimators": 200
+    }
+  },
+  {
+    "dataset": "diabetes",
+    "model": "xgboost",
+    "cv_roc_auc": 0.8411212624584717,
+    "test_accuracy": 0.7467532467532467,
+    "test_precision": 0.6086956521739131,
+    "test_recall": 0.7777777777777778,
+    "test_specificity": 0.73,
+    "test_f1": 0.6829268292682927,
+    "test_roc_auc": 0.8198148148148149,
+    "fit_seconds": 3.9,
+    "best_params": {
+      "colsample_bytree": 0.7,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 200,
+      "subsample": 0.8
+    }
+  },
+  {
+    "dataset": "diabetes",
+    "model": "ensemble",
+    "cv_roc_auc": 0.8488785046728973,
+    "test_accuracy": 0.7402597402597403,
+    "test_precision": 0.6129032258064516,
+    "test_recall": 0.7037037037037037,
+    "test_specificity": 0.76,
+    "test_f1": 0.6551724137931034,
+    "test_roc_auc": 0.8168518518518518,
+    "fit_seconds": 2.2,
+    "best_params": {
+      "members": [
+        "logistic_regression",
+        "svm",
+        "random_forest",
+        "xgboost"
+      ]
+    },
+    "tuned_accuracy": 0.7272727272727273,
+    "tuned_precision": 0.5789473684210527,
+    "tuned_recall": 0.8148148148148148,
+    "tuned_specificity": 0.68,
+    "tuned_f1": 0.676923076923077,
+    "tuned_roc_auc": 0.8168518518518518,
+    "threshold": 0.4027826087964035
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "logistic_regression",
+    "cv_roc_auc": 0.9953560371517026,
+    "test_accuracy": 0.9736842105263158,
+    "test_precision": 0.975609756097561,
+    "test_recall": 0.9523809523809523,
+    "test_specificity": 0.9861111111111112,
+    "test_f1": 0.963855421686747,
+    "test_roc_auc": 0.9957010582010581,
+    "fit_seconds": 1.5,
+    "best_params": {
+      "C": 1,
+      "l1_ratio": 0.0,
+      "solver": "saga"
+    }
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "svm",
+    "cv_roc_auc": 0.9956656346749225,
+    "test_accuracy": 0.9824561403508771,
+    "test_precision": 1.0,
+    "test_recall": 0.9523809523809523,
+    "test_specificity": 1.0,
+    "test_f1": 0.975609756097561,
+    "test_roc_auc": 0.9970238095238095,
+    "fit_seconds": 0.8,
+    "best_params": {
+      "C": 10,
+      "gamma": 0.01,
+      "kernel": "rbf"
+    }
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "random_forest",
+    "cv_roc_auc": 0.9898348813209494,
+    "test_accuracy": 0.9736842105263158,
+    "test_precision": 1.0,
+    "test_recall": 0.9285714285714286,
+    "test_specificity": 1.0,
+    "test_f1": 0.9629629629629629,
+    "test_roc_auc": 0.9976851851851852,
+    "fit_seconds": 24.3,
+    "best_params": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    }
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "xgboost",
+    "cv_roc_auc": 0.9947368421052631,
+    "test_accuracy": 0.9736842105263158,
+    "test_precision": 1.0,
+    "test_recall": 0.9285714285714286,
+    "test_specificity": 1.0,
+    "test_f1": 0.9629629629629629,
+    "test_roc_auc": 0.9920634920634921,
+    "fit_seconds": 7.2,
+    "best_params": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "n_estimators": 200,
+      "subsample": 0.8
+    }
+  },
+  {
+    "dataset": "breast_cancer",
+    "model": "ensemble",
+    "cv_roc_auc": 0.9955830753353974,
+    "test_accuracy": 0.9912280701754386,
+    "test_precision": 1.0,
+    "test_recall": 0.9761904761904762,
+    "test_specificity": 1.0,
+    "test_f1": 0.9879518072289156,
+    "test_roc_auc": 0.9970238095238095,
+    "fit_seconds": 1.6,
+    "best_params": {
+      "members": [
+        "logistic_regression",
+        "svm",
+        "random_forest",
+        "xgboost"
+      ]
+    },
+    "tuned_accuracy": 0.9912280701754386,
+    "tuned_precision": 1.0,
+    "tuned_recall": 0.9761904761904762,
+    "tuned_specificity": 1.0,
+    "tuned_f1": 0.9879518072289156,
+    "tuned_roc_auc": 0.9970238095238095,
+    "threshold": 0.49939701484500987
+  }
+]

@@ -1,0 +1,3 @@
+__pycache__/
+# downloaded on first run by datasets.py
+data/

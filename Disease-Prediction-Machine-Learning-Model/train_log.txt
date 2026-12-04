@@ -1,0 +1,57 @@
+
+==============================================================================
+Heart Disease (UCI Cleveland): 303 patients, 13 features, 45.9% positive (heart disease)
+==============================================================================
+  logistic_regression  CV AUC 0.910 | test AUC 0.961 acc 0.869 recall 0.929 f1 0.867 (10.8s)
+  svm                  CV AUC 0.903 | test AUC 0.951 acc 0.852 recall 0.929 f1 0.852 (1.6s)
+  random_forest        CV AUC 0.903 | test AUC 0.947 acc 0.869 recall 0.929 f1 0.867 (26.7s)
+  xgboost              CV AUC 0.886 | test AUC 0.963 acc 0.918 recall 0.964 f1 0.915 (8.4s)
+  ensemble             CV AUC 0.903 | test AUC 0.959 acc 0.869 recall 0.929 f1 0.867 (3.4s)
+  -> best by CV AUC: logistic_regression; tuned threshold 0.55 -> test acc 0.885 recall 0.929 specificity 0.848 f1 0.881
+
+==============================================================================
+Diabetes (Pima Indians, UCI): 768 patients, 8 features, 34.9% positive (diabetes)
+==============================================================================
+  logistic_regression  CV AUC 0.845 | test AUC 0.810 acc 0.708 recall 0.667 f1 0.615 (0.2s)
+  svm                  CV AUC 0.849 | test AUC 0.810 acc 0.708 recall 0.500 f1 0.545 (1.6s)
+  random_forest        CV AUC 0.842 | test AUC 0.821 acc 0.753 recall 0.778 f1 0.689 (25.0s)
+  xgboost              CV AUC 0.841 | test AUC 0.820 acc 0.747 recall 0.778 f1 0.683 (3.9s)
+  ensemble             CV AUC 0.849 | test AUC 0.817 acc 0.740 recall 0.704 f1 0.655 (2.2s)
+  -> best by CV AUC: ensemble; tuned threshold 0.40 -> test acc 0.727 recall 0.815 specificity 0.680 f1 0.677
+
+==============================================================================
+Breast Cancer Wisconsin Diagnostic (UCI): 569 patients, 30 features, 37.3% positive (malignant)
+==============================================================================
+  logistic_regression  CV AUC 0.995 | test AUC 0.996 acc 0.974 recall 0.952 f1 0.964 (1.5s)
+  svm                  CV AUC 0.996 | test AUC 0.997 acc 0.982 recall 0.952 f1 0.976 (0.8s)
+  random_forest        CV AUC 0.990 | test AUC 0.998 acc 0.974 recall 0.929 f1 0.963 (24.3s)
+  xgboost              CV AUC 0.995 | test AUC 0.992 acc 0.974 recall 0.929 f1 0.963 (7.2s)
+  ensemble             CV AUC 0.996 | test AUC 0.997 acc 0.991 recall 0.976 f1 0.988 (1.6s)
+  -> best by CV AUC: ensemble; tuned threshold 0.50 -> test acc 0.991 recall 0.976 specificity 1.000 f1 0.988
+
+Summary (threshold 0.5)
+      dataset               model  cv_roc_auc  test_roc_auc  test_accuracy  test_recall  test_specificity  test_f1
+        heart logistic_regression       0.910         0.961          0.869        0.929             0.818    0.867
+        heart                 svm       0.903         0.951          0.852        0.929             0.788    0.852
+        heart       random_forest       0.903         0.947          0.869        0.929             0.818    0.867
+        heart             xgboost       0.886         0.963          0.918        0.964             0.879    0.915
+        heart            ensemble       0.903         0.959          0.869        0.929             0.818    0.867
+     diabetes logistic_regression       0.845         0.810          0.708        0.667             0.730    0.615
+     diabetes                 svm       0.849         0.810          0.708        0.500             0.820    0.545
+     diabetes       random_forest       0.842         0.821          0.753        0.778             0.740    0.689
+     diabetes             xgboost       0.841         0.820          0.747        0.778             0.730    0.683
+     diabetes            ensemble       0.849         0.817          0.740        0.704             0.760    0.655
+breast_cancer logistic_regression       0.995         0.996          0.974        0.952             0.986    0.964
+breast_cancer                 svm       0.996         0.997          0.982        0.952             1.000    0.976
+breast_cancer       random_forest       0.990         0.998          0.974        0.929             1.000    0.963
+breast_cancer             xgboost       0.995         0.992          0.974        0.929             1.000    0.963
+breast_cancer            ensemble       0.996         0.997          0.991        0.976             1.000    0.988
+
+Saved models at their tuned threshold
+      dataset               model  threshold  tuned_accuracy  tuned_recall  tuned_specificity  tuned_f1
+        heart logistic_regression      0.546           0.885         0.929              0.848     0.881
+     diabetes            ensemble      0.403           0.727         0.815              0.680     0.677
+breast_cancer            ensemble      0.499           0.991         0.976              1.000     0.988
+
+Models saved to C:\Users\yuvak\.copilot\repos\Personal\disease_prediction\models
+Results and plots saved to C:\Users\yuvak\.copilot\repos\Personal\disease_prediction\outputs
